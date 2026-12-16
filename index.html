@@ -440,6 +440,22 @@ input:not([type=checkbox]):not([type=radio]),select,textarea {font-size:16px!imp
 @media(max-width:360px){.nav-item{font-size:11px;}.report-stat-row{grid-template-columns:1fr;}.sales-summary-card{grid-template-columns:1fr;gap:12px;}.sales-divider{display:none;}.variant-row{flex-wrap:wrap;}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important;} }
 }
+
+/* V2 dashboard and navigation — screen only */
+@media screen {
+.home-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(24px,env(safe-area-inset-top)) 16px 12px;flex-shrink:0}
+.home-brand{font-size:20px;font-weight:700;color:var(--green);letter-spacing:-.6px}.home-brand span{font-size:14px;font-weight:500;letter-spacing:0;color:var(--text-2)}
+.home-header .user-chip{min-height:44px}.home-intro{margin:12px 0 20px}.home-intro h1{font-size:26px;line-height:1.25;letter-spacing:-.6px}.home-intro p{font-size:14px;color:var(--text-2);margin-top:4px}
+.home-overview{background:var(--white);color:var(--green);border:1px solid var(--border-light);border-radius:16px;padding:20px;margin-bottom:12px}.home-overview-heading{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--text-2);margin-bottom:22px}.home-overview-heading i{font-size:24px}.home-overview .revenue-label{font-size:15px;color:var(--text-2)}.home-overview .revenue-amount{color:var(--green);font-size:clamp(30px,8vw,44px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-1px}.home-overview-footer{border-top:1px solid var(--border-light);margin-top:20px;padding-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:16px}.home-overview-footer span{display:flex;gap:8px;align-items:center}.home-overview-footer strong{font-size:22px}
+#screen-home .new-bill-btn{background:var(--green);border:1px solid var(--green);padding:14px;margin-bottom:24px;min-height:76px}#screen-home .new-bill-btn-text strong,#screen-home .new-bill-btn>i{color:white!important}#screen-home .new-bill-btn-text span{color:white!important;font-size:13px}#screen-home .new-bill-btn-icon{background:#ffffff22;width:44px;height:44px}
+.home-tools{margin-bottom:24px}.home-tools h2,.home-recent h2{font-size:20px;font-weight:700;letter-spacing:-.3px}.home-tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.home-tool-grid button{background:white;border:1px solid var(--border-light);border-radius:12px;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--green);font-size:14px;font-weight:600;padding:8px 2px}.home-tool-grid i{font-size:25px}.home-recent .bill-row{min-height:68px;padding:12px}.home-recent .empty-state{background:var(--white);border-radius:14px;border:1px solid var(--border-light)}.home-recent .empty-state p{font-size:15px}.home-recent .bill-amount{font-size:16px}
+#app:has(#screen-home.active) #fab-new-bill,#app:has(#screen-bill.active) #fab-new-bill,#app:has(#screen-preview.active) #fab-new-bill,#app:has(#screen-add-product.active) #fab-new-bill,#app:has(#screen-loading.active) #fab-new-bill{display:none!important}
+#app:has(#screen-loading.active) #main-nav,#app:has(#screen-bill.active) #main-nav,#app:has(#screen-preview.active) #main-nav,#app:has(#screen-add-product.active) #main-nav{display:none!important}
+#app:has(#screen-home.active) .home-scroll{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#app:has(#screen-bill.active) .scroll-area,#app:has(#screen-preview.active) .scroll-area,#app:has(#screen-add-product.active) .scroll-area{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.bottom-nav{border-top:1px solid var(--border-light);padding:8px 8px max(12px,env(safe-area-inset-bottom));gap:3px}.nav-item{min-height:58px;font-size:12px}.nav-item.active{background:var(--green-selected);color:var(--green)}
+@media(max-width:350px){.home-tool-grid button{font-size:12px}.home-brand{font-size:18px}.home-intro h1{font-size:23px}}
+}
 </style>
 </head>
 <body>
@@ -468,37 +484,34 @@ input:not([type=checkbox]):not([type=radio]),select,textarea {font-size:16px!imp
 
   <!-- HOME -->
   <div class="screen" id="screen-home">
-    <div class="topbar">
-      <div class="topbar-left">
-        <h1 id="greeting">Good Morning, Maa 🧡</h1>
-        <p id="today-date"></p>
-      </div>
+    <header class="home-header">
+      <div class="home-brand">GharSeh <span>Billing</span></div>
       <div id="user-chip-wrap"></div>
-    </div>
-    <div class="scroll-area">
-      <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:12px;">
-        <div class="revenue-card">
-          <div class="revenue-label">Today's Revenue</div>
-          <div class="revenue-amount" id="home-revenue">₹0</div>
-          <div class="revenue-sub"><i class="ti ti-sparkles"></i><span id="home-motivation">Start your day!</span></div>
-        </div>
-        <div class="stat-box" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
-          <div class="stat-icon" style="background:var(--gold-light);margin:0 auto 6px;"><i class="ti ti-receipt" style="font-size:18px;color:var(--gold);"></i></div>
-          <div class="stat-val" id="home-bills">0</div>
-          <div class="stat-lbl">Bills Today</div>
-        </div>
-      </div>
+    </header>
+    <div class="scroll-area home-scroll">
+      <div class="home-intro"><h1 id="greeting">Welcome back</h1><p id="today-date"></p></div>
+      <section class="home-overview" aria-label="Today's business overview">
+        <div class="home-overview-heading"><span>Today's overview</span><i class="ti ti-chart-bar" aria-hidden="true"></i></div>
+        <div class="revenue-label">Today's Revenue</div>
+        <div class="revenue-amount" id="home-revenue">₹0</div>
+        <div class="home-overview-footer"><span><i class="ti ti-receipt" aria-hidden="true"></i> Bills today</span><strong id="home-bills">0</strong></div>
+        <span id="home-motivation" hidden></span>
+      </section>
       <button class="new-bill-btn" onclick="goTo('bill')">
-        <div class="new-bill-btn-icon"><i class="ti ti-plus"></i></div>
-        <div class="new-bill-btn-text"><strong>New Bill</strong><span>Create a bill for your customer</span></div>
-        <i class="ti ti-chevron-right" style="font-size:18px;color:var(--text-2);"></i>
+        <span class="new-bill-btn-icon"><i class="ti ti-plus" aria-hidden="true"></i></span>
+        <span class="new-bill-btn-text"><strong>Create New Bill</strong><span>Add products and payment details</span></span>
+        <i class="ti ti-chevron-right" aria-hidden="true"></i>
       </button>
-      <div class="section-header">
-        <div class="section-title"><i class="ti ti-clipboard-list"></i> Today's Bills</div>
-        <button class="view-all" onclick="goTo('sales')">View All <i class="ti ti-chevron-right"></i></button>
-      </div>
-      <div id="home-bills-list"></div>
-      <div id="home-motivation-bar"></div>
+      <section class="home-tools" aria-label="Quick actions">
+        <h2>Quick actions</h2>
+        <div class="home-tool-grid">
+          <button onclick="navTo('products')"><i class="ti ti-package" aria-hidden="true"></i><span>Products</span></button>
+          <button onclick="navTo('customers')"><i class="ti ti-users" aria-hidden="true"></i><span>Customers</span></button>
+          <button onclick="navTo('reports')"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>Reports</span></button>
+        </div>
+      </section>
+      <section class="home-recent"><div class="section-header"><h2>Today's bills</h2><button class="view-all" onclick="goTo('sales')">View all <i class="ti ti-chevron-right" aria-hidden="true"></i></button></div>
+      <div id="home-bills-list"></div><div id="home-motivation-bar" hidden></div></section>
     </div>
   </div>
 
