@@ -456,6 +456,43 @@ input:not([type=checkbox]):not([type=radio]),select,textarea {font-size:16px!imp
 .bottom-nav{border-top:1px solid var(--border-light);padding:8px 8px max(12px,env(safe-area-inset-bottom));gap:3px}.nav-item{min-height:58px;font-size:12px}.nav-item.active{background:var(--green-selected);color:var(--green)}
 @media(max-width:350px){.home-tool-grid button{font-size:12px}.home-brand{font-size:18px}.home-intro h1{font-size:23px}}
 }
+
+/* V3: bill builder, screen-only */
+@media screen {
+#screen-bill .scroll-area{padding-bottom:20px!important;min-height:0}
+#screen-bill .back-bar{padding-bottom:16px}
+.bill-section-heading{font-size:19px;font-weight:700;line-height:1.3;margin:0 0 14px;color:var(--green)}
+#screen-bill .bill-section{background:white;border:1px solid var(--border-light);border-radius:14px;padding:16px}
+#screen-bill .customer-row{align-items:flex-end;margin-bottom:16px}
+#screen-bill .customer-icon{margin-bottom:15px}
+#screen-bill .customer-input input,#screen-bill .search-products input{height:52px}
+#screen-bill .search-result-item{min-height:60px;gap:12px}
+#screen-bill .added-items-header{margin-top:18px}
+#screen-bill .added-item-card{padding:14px;margin-bottom:12px}
+#screen-bill .added-item-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+#screen-bill .variant-select-wrap{grid-column:1/-1;min-width:0}
+#screen-bill .variant-select-wrap select{appearance:auto;height:48px}
+#screen-bill .qty-stepper{justify-self:start}
+#screen-bill .qty-btn{width:46px;height:46px;background:var(--green-light)}
+#screen-bill .qty-val{min-width:36px}
+#screen-bill .item-total{font-size:18px}
+#screen-bill .added-item-remove{background:var(--red-light)}
+#screen-bill .discount-row{flex-wrap:wrap}
+#screen-bill .discount-input-wrap{min-width:75px}
+#screen-bill .dtoggle-btn{padding:0 10px}
+#screen-bill .pay-mode-btn{min-height:54px;font-size:15px;gap:5px}
+#screen-bill .pay-mode-btn.active{border:2px solid var(--green);background:var(--green-selected)}
+#screen-bill .empty-state{background:var(--surface);border:1px dashed var(--border);border-radius:12px;margin-bottom:20px}
+.bill-checkout{flex-shrink:0;background:white;border-top:1px solid var(--border-light);padding:10px 16px max(12px,env(safe-area-inset-bottom));box-shadow:0 -4px 18px #20241f0b}
+#screen-bill .totals-card{background:transparent;border:0;padding:0;margin:0 0 10px}
+#screen-bill .total-row{font-size:14px;padding:0;gap:12px}
+#screen-bill .total-row.grand{font-size:23px;margin-top:5px;padding-top:6px;color:var(--green);align-items:center}
+#screen-bill .total-row span:last-child{text-align:right;overflow-wrap:anywhere;min-width:0}
+#screen-bill .preview-btn{gap:10px}
+#screen-bill .preview-btn i:last-child{margin-left:4px}
+@media(max-height:480px){.bill-checkout{padding-top:5px;padding-bottom:5px}#screen-bill .preview-btn{min-height:44px;height:44px}#screen-bill .total-row.grand{font-size:18px}}
+}
+
 </style>
 </head>
 <body>
@@ -589,53 +626,50 @@ input:not([type=checkbox]):not([type=radio]),select,textarea {font-size:16px!imp
         <i class="ti ti-clock"></i>
         <div><strong>Draft saved</strong> — your bill is saved, you can come back to it anytime.</div>
       </div>
-      <div class="card card-sm" style="margin-bottom:14px;">
+      <div class="card card-sm bill-section" style="margin-bottom:14px;">
+        <h2 class="bill-section-heading">1. Customer details</h2>
         <div class="customer-row">
           <i class="ti ti-user customer-icon"></i>
           <div class="customer-input">
-            <label>Customer Name <span style="color:var(--red);">*</span></label>
+            <label for="cust-name">Customer Name <span style="color:var(--red);">*</span></label>
             <input id="cust-name" placeholder="Enter name" oninput="saveDraft()" required />
           </div>
         </div>
         <div class="customer-row" style="margin-bottom:0;">
           <i class="ti ti-phone customer-icon"></i>
           <div class="customer-input">
-            <label>Phone Number <span style="color:var(--red);">*</span></label>
-            <input id="cust-phone" placeholder="Enter phone number" type="tel" oninput="saveDraft()" required />
+            <label for="cust-phone">Phone Number <span style="color:var(--red);">*</span></label>
+            <input id="cust-phone" placeholder="Enter phone number" type="tel" inputmode="tel" autocomplete="tel" oninput="saveDraft()" required />
           </div>
         </div>
       </div>
-      <div class="section-title" style="margin-bottom:10px;font-size:14px;"><i class="ti ti-search"></i> Search & Add Products</div>
+      <h2 class="bill-section-heading">2. Add products</h2>
       <div class="search-products">
         <i class="ti ti-search"></i>
-        <input placeholder="Search by product name..." id="bill-search" oninput="searchBillProducts()" onfocus="searchBillProducts()" />
+        <input placeholder="Search by product name..." id="bill-search" aria-label="Search products" oninput="searchBillProducts()" onfocus="searchBillProducts()" />
       </div>
       <div class="product-search-results" id="bill-search-results"></div>
       <div class="added-items-header">
         <div class="added-items-label">Added Items</div>
-        <button class="clear-all-btn" onclick="clearBill()"><i class="ti ti-trash"></i> Clear All</button>
+        <button class="clear-all-btn" onclick="clearBill()"><i class="ti ti-trash"></i> Clear items</button>
       </div>
       <div id="added-items-list"></div>
-      <div class="discount-section">
+      <div class="discount-section bill-section">
+        <h2 class="bill-section-heading">3. Payment details</h2>
         <div class="discount-label"><i class="ti ti-discount"></i> Discount</div>
         <div class="discount-row">
           <div class="discount-toggle">
-            <button class="dtoggle-btn active" id="toggle-flat" onclick="setDiscountType('flat')">₹ Flat</button>
+            <button class="dtoggle-btn active" id="toggle-flat" onclick="setDiscountType('flat')">₹ Amount</button>
             <button class="dtoggle-btn" id="toggle-pct" onclick="setDiscountType('pct')">% Percent</button>
           </div>
           <div class="discount-input-wrap">
-            <input type="number" id="discount-val" placeholder="0" oninput="recalc();saveDraft()" min="0" />
+            <input type="number" id="discount-val" aria-label="Discount value" inputmode="decimal" placeholder="0" oninput="recalc();saveDraft()" min="0" />
           </div>
         </div>
       </div>
-      <div class="totals-card">
-        <div class="total-row"><span>Subtotal</span><span id="bill-subtotal">₹0.00</span></div>
-        <div class="total-row discount" id="discount-row" style="display:none;"><span>Discount</span><span id="bill-discount">-₹0.00</span></div>
-        <div class="total-row grand"><span>Grand Total</span><span id="bill-total">₹0.00</span></div>
-      </div>
-      <!-- Payment Mode -->
+      <!-- Payment method -->
       <div class="discount-section" style="margin-bottom:14px;">
-        <div class="discount-label"><i class="ti ti-wallet"></i> Payment Mode</div>
+        <div class="discount-label"><i class="ti ti-wallet"></i> Payment method</div>
         <div style="display:flex;gap:8px;">
           <button class="pay-mode-btn active" id="pay-upi" onclick="setPayMode('upi')"><i class="ti ti-qrcode"></i> UPI</button>
           <button class="pay-mode-btn" id="pay-cash" onclick="setPayMode('cash')"><i class="ti ti-cash"></i> Cash</button>
@@ -645,10 +679,16 @@ input:not([type=checkbox]):not([type=radio]),select,textarea {font-size:16px!imp
       <!-- Bill Notes -->
       <div class="discount-section" style="margin-bottom:14px;">
         <div class="discount-label"><i class="ti ti-notes"></i> Notes <span style="font-size:11px;color:var(--text-3);font-weight:400;">(optional)</span></div>
-        <textarea id="bill-notes" rows="2" placeholder="e.g. Delivered at home, partial payment pending..." oninput="saveDraft()" style="width:100%;padding:10px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--white);font-family:var(--font);font-size:13px;color:var(--text);resize:none;line-height:1.5;"></textarea>
+        <textarea id="bill-notes" aria-label="Optional bill notes" rows="2" placeholder="e.g. Delivered at home, partial payment pending..." oninput="saveDraft()" style="width:100%;padding:10px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--white);font-family:var(--font);font-size:13px;color:var(--text);resize:none;line-height:1.5;"></textarea>
       </div>
-      <button class="preview-btn" onclick="previewBill()"><i class="ti ti-eye"></i> Preview Bill →</button>
-      <p class="preview-hint"><i class="ti ti-shield-check" style="font-size:13px;"></i> You can preview and edit before printing</p>
+    </div>
+    <div class="bill-checkout">
+      <div class="totals-card">
+        <div class="total-row"><span>Subtotal</span><span id="bill-subtotal">₹0.00</span></div>
+        <div class="total-row discount" id="discount-row" style="display:none;"><span>Discount</span><span id="bill-discount">-₹0.00</span></div>
+        <div class="total-row grand"><span>Grand Total</span><span id="bill-total">₹0.00</span></div>
+      </div>
+      <button class="preview-btn" onclick="previewBill()"><i class="ti ti-eye"></i> Preview Bill <i class="ti ti-arrow-right"></i></button>
     </div>
   </div>
 
